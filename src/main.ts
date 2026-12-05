@@ -6,9 +6,11 @@ const { body, nx, nz, layers } = slab;
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x151a20);
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.001, 5); camera.position.set(0, 0.12, 0.16); camera.lookAt(0, -0.01, 0);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.001, 5); camera.position.set(0, 0.12, 0.16); camera.lookAt(0, -0.02, 0);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(1, 2, 1); scene.add(sun);
 
+for (let i = 0; i < 240; i++) body.step(1 / 120); // 重力下先沉降至平衡
+const skinY = body.pos[slab.index(0, nx >> 1, nz >> 1) * 3 + 1]!;
 const geos: THREE.BufferGeometry[] = [];
 layers.forEach((L, l) => {
   const g = new THREE.BufferGeometry(); const per = nx * nz;
@@ -20,7 +22,7 @@ layers.forEach((L, l) => {
 });
 
 const tool = new THREE.Mesh(new THREE.SphereGeometry(0.006), new THREE.MeshBasicMaterial({ color: 0x66ccff })); scene.add(tool);
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.006);
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(skinY + 0.006));
 let down = false, cutMode = false; const prevTool = new THREE.Vector3();
 const hit = new THREE.Vector3();
 function aim(e: PointerEvent) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); ray.ray.intersectPlane(plane, hit); }

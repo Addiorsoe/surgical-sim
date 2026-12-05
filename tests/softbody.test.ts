@@ -4,7 +4,7 @@ import { generateSlab } from '../src/mesh/tissue-mesh';
 describe('tissue slab', () => {
   it('generates layered particles and constraints', () => {
     const s = generateSlab(8, 8);
-    expect(s.body.n).toBe(3 * 64);
+    expect(s.body.n).toBe(4 * 64);
     expect(s.body.constraints.length).toBeGreaterThan(0);
     expect(() => generateSlab(1, 8)).toThrow();
   });
@@ -15,6 +15,7 @@ describe('tissue slab', () => {
   });
   it('pushSphere deforms skin and tissue springs back toward rest', () => {
     const s = generateSlab(12, 12); const c = s.index(0, 6, 6) * 3;
+    for (let i = 0; i < 240; i++) s.body.step(1 / 120); // 先在重力下沉降至平衡
     const y0 = s.body.pos[c + 1]!;
     let hit = 0;
     for (let i = 0; i < 20; i++) { s.body.step(1 / 120); hit += s.body.pushSphere(s.body.pos[c]!, y0 + 0.008, s.body.pos[c + 2]!, 0.01); }

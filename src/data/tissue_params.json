@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "version": "0.1",
+    "updated": "2026-12-05",
+    "units": "SI: density kg/m^3, moduli Pa, strength Pa, strain dimensionless, thickness m",
+    "status_legend": {"verified": "對照文獻", "derived": "由文獻值換算 (E=3*mu)", "game_default": "未驗證，可玩性暫定值，必須可調"},
+    "reference_doc": "MEDICAL_REFERENCE.md",
+    "disclaimer": "Entertainment/education only. Not for clinical use."
+  },
+  "tissues": {
+    "epidermis": {
+      "density": {"value": 1060, "status": "game_default"},
+      "E_small_strain": {"min": 3.48e6, "max": 4.57e6, "status": "verified", "src": "S2"},
+      "poisson": {"value": 0.47, "status": "game_default"},
+      "thickness": {"value": 1.0e-4, "status": "verified_order", "src": "S2 (80-82 um forearm)"}
+    },
+    "dermis": {
+      "density": {"value": 1060, "status": "game_default"},
+      "E_small_strain": {"min": 2.7e4, "max": 5.2e4, "status": "verified", "src": "S2"},
+      "E_large_strain_linear": {"min": 3.77e7, "max": 1.125e8, "status": "verified", "src": "S4", "note": "excised back skin, donors 81-97 y"},
+      "UTS": {"min": 1.06e7, "max": 2.86e7, "status": "verified", "src": "S4"},
+      "failure_strain": {"min": 0.46, "max": 0.74, "status": "verified", "src": "S4"},
+      "anisotropy": {"stiffer_along": "Langer lines", "ratio_E_parallel_over_perp": 1.8, "status": "derived", "src": "S4 (112.5/63.8 mid-back)"},
+      "poisson": {"value": 0.47, "status": "game_default"},
+      "thickness": {"value": 1.5e-3, "status": "game_default"}
+    },
+    "subcutaneous_fat": {
+      "density": {"value": 950, "status": "verified", "src": "S5"},
+      "E_quasistatic": {"value": 1.0e3, "status": "verified", "src": "S7", "strain_rate": 1e-3},
+      "E_high_rate": {"value": 3.0e6, "status": "verified", "src": "S7", "strain_rate": 1e3},
+      "E_in_vivo_hypodermis": {"min": 1.2e4, "max": 1.8e4, "status": "verified", "src": "S2"},
+      "ogden_1term": {"mu": 300, "alpha": 20, "status": "verified", "src": "S7"},
+      "fracture_toughness_Jc": {"value": 4100, "unit": "J/m^2", "status": "verified", "src": "S7"},
+      "poisson": {"value": 0.48, "status": "game_default"},
+      "thickness": {"value": 0.015, "range": [0.005, 0.05], "status": "game_default"}
+    },
+    "fascia": {
+      "density": {"value": 1060, "status": "game_default"},
+      "E_linear": {"min": 4.5e6, "max": 1.919e8, "status": "verified", "src": "S6"},
+      "UTS": {"min": 5.0e5, "max": 1.2e7, "status": "verified", "src": "S6"},
+      "failure_strain": {"min": 0.084, "max": 0.232, "mean": 0.164, "status": "verified", "src": "S6"},
+      "anisotropy_ratio_E": {"min": 4.5, "max": 28, "status": "verified", "src": "S6"},
+      "poisson": {"value": 0.45, "status": "game_default"},
+      "thickness": {"value": 6.8e-4, "status": "verified", "src": "S6 fascia lata 0.68±0.14 mm"}
+    },
+    "skeletal_muscle": {
+      "density": {"value": 1050, "status": "verified", "src": "S5"},
+      "shear_modulus_relaxed": {"min": 3.91e3, "max": 6.15e3, "status": "verified", "src": "S8"},
+      "E_relaxed": {"min": 1.17e4, "max": 1.85e4, "status": "derived", "src": "S8 x3"},
+      "UTS": {"value": null, "status": "missing"},
+      "poisson": {"value": 0.48, "status": "game_default"},
+      "thickness": {"value": 0.01, "status": "game_default"}
+    },
+    "aorta": {
+      "density": {"value": 1060, "status": "game_default"},
+      "E_incremental_circ": {"value": 5.0e5, "age_lt35": 3.3e5, "age_gt35": 6.7e5, "status": "verified", "src": "S9"},
+      "UTS_inplane": {"value": 1.5e6, "range": [1.14e6, 2.5e6], "status": "verified", "src": "S9"},
+      "UTS_radial": {"value": 1.0e5, "status": "verified", "src": "S9"},
+      "poisson": {"value": 0.45, "status": "game_default"}
+    },
+    "liver": {
+      "density": {"value": 1060, "status": "game_default"},
+      "E": {"median": 4.1e3, "range": [2.3e3, 5.9e3], "status": "verified", "src": "S10"},
+      "shear_stiffness_MRE": {"mean": 2.14e3, "max": 2.7e3, "status": "verified", "src": "S11"},
+      "UTS_by_rate": [
+        {"strain_rate": 0.008, "UTS": 4.02e4, "failure_strain": 0.34},
+        {"strain_rate": 0.089, "UTS": 4.68e4, "failure_strain": 0.32},
+        {"strain_rate": 0.871, "UTS": 5.26e4, "failure_strain": 0.30},
+        {"strain_rate": 9.477, "UTS": 6.10e4, "failure_strain": 0.24}
+      ],
+      "UTS_status": "verified", "UTS_src": "S12",
+      "poisson": {"value": 0.48, "status": "game_default"}
+    },
+    "blood": {
+      "density": {"value": 1060, "status": "verified", "src": "S5"},
+      "viscosity": {"value": 0.0035, "unit": "Pa*s", "status": "game_default"}
+    }
+  },
+  "physiology": {
+    "baseline": {"HR": [60, 100], "RR": [12, 18], "SBP": [90, 120], "DBP": [60, 80], "temp_C": [36.5, 37.3], "status": "verified", "src": "S15"},
+    "blood_volume_ml_per_kg": {"value": 70, "status": "verified", "src": "S16 Lemmens at BMI 22"},
+    "atls_classes": [
+      {"class": 1, "loss_frac": [0.0, 0.15], "HR": [60, 100], "RR": [14, 20], "SBP": "normal", "urine_ml_h": [30, null], "BD": [0, -2]},
+      {"class": 2, "loss_frac": [0.15, 0.30], "HR": [100, 120], "RR": [20, 30], "SBP": "normal", "urine_ml_h": [20, 30], "BD": [-2, -6]},
+      {"class": 3, "loss_frac": [0.30, 0.40], "HR": [120, 140], "RR": [30, 40], "SBP": "decreased", "urine_ml_h": [5, 15], "BD": [-6, -10]},
+      {"class": 4, "loss_frac": [0.40, 1.0], "HR": [140, null], "RR": [35, null], "SBP": "decreased", "urine_ml_h": [0, 5], "BD": [-10, null]}
+    ],
+    "atls_status": "verified", "atls_src": "S17",
+    "bd_class_mortality": {"values": [0.074, 0.124, 0.239, 0.515], "status": "verified", "src": "S18"},
+    "nociception_scale": {"none": 0, "minor": [1, 2], "small_incision": [3, 4], "large_incision": [5, 6], "extreme": [7, 10], "status": "verified", "src": "S19"},
+    "nociception_hemodynamic_gain_per_level": {"value": 0.03, "status": "game_default"},
+    "thermal_damage": {
+      "arrhenius_A": 8.82e94, "arrhenius_Ea_J_per_mol": 6.03e5,
+      "omega_thresholds": {"first_degree": 0.53, "second_degree": 1.0, "third_degree": 1.0e4},
+      "pain_onset_C": 44, "nociceptor_activation_C": 40.4,
+      "cem43_R_above_43": 0.5, "cem43_R_below_43": 0.25, "liver_cem43_critical_min": 340,
+      "status": "verified", "src": "S20, S21"
+    }
+  }
+}

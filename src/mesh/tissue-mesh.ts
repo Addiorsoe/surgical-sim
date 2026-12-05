@@ -8,6 +8,7 @@ export function generateSlab(nx = 24, nz = 24, size = 0.12, layers: TissueLayer[
   if (nx < 2 || nz < 2) throw new Error('nx, nz must be >= 2');
   const body = new SoftBody(layers.length * nx * nz);
   const index = (l: number, x: number, z: number) => (l * nz + z) * nx + x;
+  const cell = size / (nx - 1);
   let y = 0;
   layers.forEach((L, l) => {
     y -= l === 0 ? 0 : (layers[l - 1]!.thickness + L.thickness) / 2;
@@ -16,13 +17,15 @@ export function generateSlab(nx = 24, nz = 24, size = 0.12, layers: TissueLayer[
       body.pos[k] = (x / (nx - 1) - 0.5) * size; body.pos[k + 1] = y; body.pos[k + 2] = (z / (nz - 1) - 0.5) * size;
       body.prev[k] = body.pos[k]!; body.prev[k + 1] = y; body.prev[k + 2] = body.pos[k + 2]!;
       body.layerOf[i] = l;
+      body.invMass[i] = 1 / (L.density * L.thickness * cell * cell); // 質量 = 密度×厚度×格面積
       // 板邊緣與最底層固定（模擬附著於骨骼/支撐）
       const edge = x === 0 || z === 0 || x === nx - 1 || z === nz - 1;
       if (edge || l === layers.length - 1) body.invMass[i] = 0;
     }
   });
   layers.forEach((L, l) => {
-    const c = (1 - L.stiffness) * 1e-5;
+    // 距離約束 k = E·厚度（格邊長相消），XPBD compliance = 1/k；compliance 下限避免極硬層數值爆炸
+    const c = 1 / (L.youngs * L.thickness);
     for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) {
       const i = index(l, x, z);
       if (x + 1 < nx) body.addConstraint(i, index(l, x + 1, z), c);

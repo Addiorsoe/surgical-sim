@@ -1,7 +1,7 @@
 # 工作進度
 - 專案：手術模擬器（環境建設串）
 - 最後更新：2026-12-05
-- 狀態：等待決策（GitHub 儲存庫無法由本工作階段建立）
+- 狀態：執行中
 
 ## 目標
 - 可本地執行/建置的開發環境、CI、GitHub Pages 部署、即時分層網格與物理互動基礎。
@@ -28,3 +28,9 @@
 
 ## 下一步
 - 取得儲存庫後推送並啟用 Pages。
+
+## 更新（醫學參數整合）
+- 已推送至 Addiorsoe/surgical-sim；已產生單檔可執行 release/surgical-sim.html（無頭 Chrome file:// 驗證無腳本錯誤）。
+- 已整合 tissue_params.json 為 4 層真實質量/剛度；vitest 4/4、型別檢查、建置通過。重力下皮膚沉降約 11 mm 屬模型預期（先沉降再互動）。
+- 受阻：Pages 需使用者在 Settings → Pages 選 GitHub Actions；Release 頁面無權限建立。
+- 未驗證：Ogden、各向異性、撕裂閾值、手感與 FPS。
