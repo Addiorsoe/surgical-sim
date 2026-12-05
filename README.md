@@ -9,6 +9,9 @@ npm run dev        # http://localhost:5173
 npm run check      # 型別檢查 + 測試 + 建置
 npm run preview    # 預覽 dist（本地部署）
 ```
+## 直接執行（免安裝 Node）
+下載 `release/surgical-sim.html`，雙擊用 Chrome/Edge 開啟即可。重新打包：`npm run pack`。
+
 ## 部署
 推送至 main 後，`deploy.yml` 建置並發布 GitHub Pages（需在 Settings → Pages 選 GitHub Actions）。
 ## 結構
